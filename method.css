@@ -22,3 +22,16 @@ details{margin:22px 0}summary{cursor:pointer;font-weight:bold}
 #paths{font:16px Arial;fill:var(--ink);margin:20px 0}
 #message{font-size:16px}
 @media(max-width:850px){.chapter,.experiment{grid-template-columns:1fr;gap:14px}.spec{padding:12px 4px}.spec p{font-size:15px}.spec>div,#duel{gap:12px}#steps button,#quick button{font-size:13px;padding:8px 10px}.parts{gap:6px}.parts button{padding:10px}.chapter h3{margin:15px 0}#duel select{font-size:14px}}
+.key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px;margin:18px 0}
+.key p{border-top:1px solid var(--line);padding:13px 0;margin:0;font-size:16px}
+#chapterNote{font-size:16px;color:#f1eee9}
+.eq{font:normal clamp(15px,1.55vw,22px) Georgia}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:6px 0;margin:.6em 0}
+.katex{letter-spacing:normal}
+.parts,.parts button{font-size:clamp(16px,1.65vw,23px)}
+.parts button{max-width:100%;overflow-x:auto;padding:18px 12px}
+.spec p,.chapter>div,.grid>div{min-width:0}
+.spec .katex-display{font-size:.94em}
+.spec .katex-display>.katex{text-align:left}
+@media(max-width:850px){.key{grid-template-columns:1fr}.spec>div{grid-template-columns:1fr}.spec p:before{content:"Model A";display:block;color:var(--blue);font:12px Arial;margin-bottom:5px}.spec p+p:before{content:"Model B";color:var(--red)}.parts button{font-size:15px}.chapter{padding:19px}.eq{font-size:14px}}
+#worked{margin-top:20px;padding:12px;background:#efeee6;font-size:14px;text-align:center;border-radius:8px}#worked .katex-display{margin:0}
