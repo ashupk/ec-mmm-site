@@ -1,0 +1,24 @@
+.chapter,.experiment,#duel,.spec>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;align-items:center}
+.chapter h3{font-size:clamp(32px,3.4vw,54px)}
+.eq{font:italic clamp(21px,2vw,32px) Georgia;color:#ffab94}
+#steps,#quick{justify-content:flex-start}
+#steps button,#quick button{padding:10px 14px}
+.parts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:28px 0;font:28px Georgia}
+.parts button{font:clamp(18px,2vw,26px) Georgia;border-radius:10px}
+#term{min-height:85px;border-left:3px solid var(--red);padding-left:18px}
+details{margin:22px 0}summary{cursor:pointer;font-weight:bold}
+#duel label,.spec p{overflow-wrap:anywhere}
+#duel label{font-weight:bold;color:var(--blue)}
+#duel label+label{color:var(--red)}
+#duel select{display:block;width:100%;font:16px Arial;padding:12px 5px;color:inherit;border:1px solid var(--line);border-radius:6px;background:white;margin-top:6px}
+#changes{max-width:none;font-size:15px}
+.spec{border-top:1px solid var(--line);padding:16px}
+.spec b{font:13px monospace;text-transform:uppercase}
+.spec p{margin:8px 0;white-space:normal}
+.spec>div{align-items:start}
+.changed{background:#f5e9de}
+.changed b{color:#a63825}
+.experiment output{float:right;font-weight:bold}
+#paths{font:16px Arial;fill:var(--ink);margin:20px 0}
+#message{font-size:16px}
+@media(max-width:850px){.chapter,.experiment{grid-template-columns:1fr;gap:14px}.spec{padding:12px 4px}.spec p{font-size:15px}.spec>div,#duel{gap:12px}#steps button,#quick button{font-size:13px;padding:8px 10px}.parts{gap:6px}.parts button{padding:10px}.chapter h3{margin:15px 0}#duel select{font-size:14px}}

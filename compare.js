@@ -32,6 +32,8 @@ function render(reset=false){
  const b=options('modelB',names.filter(m=>m!==a),String,reset?(cross?'V4-K':'RidgeDynamic'):null)
  const find=m=>ranked.find(r=>r[5]===m)
  const A=find(a),B=find(b)
+ const link=$('howDifferent')
+ if(link)link.href='methodology.html?'+new URLSearchParams({a,b})+'#compare'
  const delta=(x,y)=>+(x[k]-y[k]).toFixed(success?6:8)
  const diff=(v)=>(v>0?'+':'')+(success?(v*100).toFixed(2)+' pp':v.toFixed(5))
  const win=v=>!v?'Tie':(v>0)===success?'A':'B'
