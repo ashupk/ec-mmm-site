@@ -50,6 +50,7 @@ if(el('reset')){
  function mix(){
  let [a,b,c]=inputs.map((v,i)=>{el('o'+i).value=v.value;return +v.value})
  const n=2*c*Math.sqrt(a*b),total=a+b+n,scale=Math.max(total,a+b,1)
+ equations.render(el('calcMath'),'$$J=2('+c+')\\sqrt{'+a+'\\cdot '+b+'}\\approx '+n.toFixed(1)+'$$$$Y\\approx '+total.toFixed(1)+'$$')
  el('kind').textContent=n>0?'Reinforcing':n<0?'Offsetting':'Additive'
  el('total').textContent=total.toFixed(1)+' units'
  el('bars').innerHTML=bar('Added separately',a+b,100*(a+b)/scale,false)+bar('Together',total.toFixed(1),100*total/scale,true)
@@ -61,8 +62,16 @@ if(el('chart')){
  tabs('metric',i=>{
  const rows=models.map(r=>[r[0],r[i+1]]).sort((a,b)=>i===2?b[1]-a[1]:a[1]-b[1])
  const max=i===2?1:rows[rows.length-1][1]
+ equations.metric(el('overallMath'),[0,3,2][i])
  el('hint').textContent=['Sales RMSE measures prediction error. Lower is better.','Effective RMSE measures error in pair coefficients. Lower is better.','Share of fits passing each model’s success checks. Higher is better.'][i]
  el('chart').innerHTML=rows.map(([name,v])=>bar(name,i===2?(v*100).toFixed(1)+'%':v.toFixed(5),100*v/max,name==='V4-K'||name==='FreeDynamic')).join('')
  })
- el('tests').innerHTML=tests.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')
+ for(const row of tests){
+ const tr=el('tests').insertRow()
+ row.forEach((v,i)=>{
+ const cell=tr.insertCell()
+ if(i<2)cell.textContent=v
+ else equations.render(cell,'$'+v.replace(/e(-?\d+)$/,'\\times 10^{$1}')+'$')
+ })
+}
 }

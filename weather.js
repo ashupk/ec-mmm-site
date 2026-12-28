@@ -31,6 +31,9 @@ function environmentLab(redraw,names){
  get('timeNotice').textContent=get('notice').textContent
  }
  function sync(){
+ const current=week()>=7&&week()<=12?values:presets[4]
+ const eta=-.6+.7*current[0]-.4*current[1]+.3*current[2]+.2*current[3]
+ equations.render(get('liveRate'),week()===0?'Week 0 uses the reference mix before any attenuation.':'Week '+week()+' · Scenario index and rate$$\\eta_t='+eta.toFixed(2)+',\\qquad\\lambda_t\\approx '+rate(current).toFixed(3)+'$$')
  factors=pairs.map(([i,j])=>[series(i,j,true),series(i,j,false)])
  fields.forEach((id,i)=>{get(id).value=values[i];get(id+'N').value=(values[i]>0?'+':'')+values[i].toFixed(1)})
  get('watch').value=values[5];get('week').value=week()

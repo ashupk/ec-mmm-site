@@ -1,0 +1,12 @@
+[data-math],.mathbox,.split>*,.timegrid>*{min-width:0}
+.katex{letter-spacing:normal}
+.katex-display{margin:.85em 0;overflow-x:auto;overflow-y:hidden;padding:5px 0}
+.mathbox{border-left:3px solid var(--blue);background:#eef0fa;padding:14px 20px;margin:20px 0;font-size:16px;overflow-wrap:break-word}
+.mathbox p{margin:.5em 0}
+.dark .mathbox{background:#ffffff0d;border-color:#ff9375}
+.dark .katex-display{color:#ffb09a}
+#timeline details{max-width:800px;margin:24px auto}
+#timeline details p{max-width:none}
+#comparison .katex-display>.katex{text-align:left}
+#tests .katex{font-size:1.04em}
+@media(max-width:600px){.mathbox{padding:10px;font-size:15px}.katex-display{font-size:.9em}.dark .katex-display{font-size:.84em}}

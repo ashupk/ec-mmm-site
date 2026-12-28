@@ -39,8 +39,10 @@ function render(reset=false){
  const win=v=>!v?'Tie':(v>0)===success?'A':'B'
  const d=delta(A,B)
  $('scoreA').textContent=fmt(A[k]);$('scoreB').textContent=fmt(B[k])
- $('comparison').textContent=metrics[k-6]+' · A − B = '+diff(d)+'. '+(!d?'Equal means.':(win(d)==='A'?a:b)+' has the '+(success?'higher success rate.':'lower error.'))
- $('context').textContent=(descriptions[scenario]||'The reference structure uses '+scenarios[scenario].toLowerCase()+'.')+' '+(cross?'Separate studies · 3 seeds per model. Compare descriptively.':study==='07C'?'30 seeds · Dynamic only.':'Exploratory · '+(study==='07B'?5:3)+' seeds per condition.')
+ equations.metric($('metricMath'),k-6)
+ const unit=success?'\\,\\mathrm{pp}':''
+ const gap=success?(100*d).toFixed(2):d.toFixed(5)
+ equations.render($('comparison'),metrics[k-6]+' · $m_A-m_B\\approx '+gap+unit+'$. '+(!d?'Equal means.':(win(d)==='A'?a:b)+' has the '+(success?'higher success rate.':'lower error.')))
  const cols=uniq(rows,2),levels=uniq(rows,3)
  const heat=$('heat');heat.replaceChildren()
  heat.style.gridTemplateColumns='auto repeat('+cols.length+',minmax(0,1fr))'
@@ -65,7 +67,7 @@ function render(reset=false){
  for(const [btn,v] of cells)btn.style.background=!v?'#eeeae3':'rgba('+(win(v)==='A'?'65,86,186':'231,96,52')+','+(.1+.27*Math.abs(v)/peak)+')'
  $('key').textContent='Noise increases across columns. Blue = A leads, coral = B leads. Darker cells show larger gaps. A dash means no matched run.'
  $('metricNote').textContent=hints[k-6]+(success?' Differences use percentage points (pp).':' RMSE is root mean squared error. Lower is better.')
- $('setting').textContent=scenarios[scenario]+' · Noise '+noise+' · ρ '+rhoName(rho==='null'?null:rho)
+ equations.render($('setting'),scenarios[scenario]+' · Noise '+noise+' · '+(rho==='null'?'Panel correlation':'$\\rho='+rhoName(rho)+'$'))
  const max=success?1:Math.max(...ranked.map(r=>r[k]))||1
  $('ranking').innerHTML=ranked.map(r=>'<div class="rank"><div>'+r[5]+'<span>'+fmt(r[k])+'</span></div><div><i style="background:'+(r===A?'#4056ba':r===B?'#dc5b32':'#858e9c')+';width:'+100*r[k]/max+'%"></i></div></div>').join('')
 }
