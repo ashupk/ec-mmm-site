@@ -1,0 +1,13 @@
+.mathHint{font-size:14px;color:#4d5670;max-width:none;margin:18px 0 0}
+.mathHint:before{content:'𝑥';font:bold italic 19px Georgia;color:var(--blue);margin-right:10px;border-bottom:1px dotted}
+.katex .mathToken{cursor:help;text-decoration:underline dotted #7182bf88;text-underline-offset:.15em;text-decoration-thickness:1px}
+.katex .mathToken.inspecting{background:#ffdc94;color:#18213a;border-radius:2px;box-shadow:0 0 0 2px #ffdc94;text-decoration:none}
+.katex:focus-visible{outline:2px solid #8495da;outline-offset:3px}
+#mathHelp{position:fixed;z-index:1000;box-sizing:border-box;width:min(328px,calc(100vw - 26px));max-height:calc(100dvh - 16px);overflow:auto;background:#18213a;color:#fff;padding:14px 17px;border:1px solid #54618a;border-radius:16px;box-shadow:0 10px 34px #17213840;font:16px/1.45 Arial,sans-serif}
+#mathHelp [hidden],#mathHelp[hidden]{display:none}
+.helpTitle,.helpNav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.helpTitle strong{color:#ffc1a9;font:normal 20px/1.15 Georgia,serif}
+#mathHelp p{margin:8px 0;color:#fff;font-size:15px}
+#mathHelp button{padding:0;width:36px;height:36px;flex-shrink:0;color:white;border:1px solid #888faa;background:transparent;font-size:20px}
+#mathHelp button:hover,#mathHelp button:focus-visible{background:#4056ba}
+.helpNav{border-top:1px solid #46516c;padding-top:9px;margin-top:12px;font-size:13px;color:#dddff0}
