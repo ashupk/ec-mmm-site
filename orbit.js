@@ -26,6 +26,7 @@ function rotate([x,y,z],inverse=false){
 function project(v){const [x,y,z]=rotate(v);return [W/2+x*R,H/2-y*R,z]}
 const cloud=Array.from({length:3800},(_,i)=>vector(i*2.39996323,Math.asin(2*i/3800-1)))
 function circle(x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,2*PI);ctx.fill()}
+const env=lab?environmentLab(draw,names):null
 function draw(){
  if(!R)return
  ctx.clearRect(0,0,W,H)
@@ -57,7 +58,8 @@ function draw(){
  for(const a of dots){
  sum+=a.p
  for(const b of dots.slice(a.i+1)){
- const value=2*sqrt(a.p*b.p)*dot(a.v,b.v)*state[0]/100
+ const reference=2*sqrt(a.p*b.p)*dot(a.v,b.v)*state[0]/100
+ const value=env?env.apply(a.i,b.i,reference):reference
  extra+=value
  const chosen=a.i===active||b.i===active
  if(chosen)related.push([a.i===active?b:a,value])
@@ -88,6 +90,7 @@ function draw(){
  ctx.fillStyle='#fffef9ef';ctx.beginPath();ctx.roundRect(left,top,w,24,8);ctx.fill()
  ctx.fillStyle='#19223c';ctx.fillText(str,left+8,top+16)
  }
+ env?.render()
  $('sum').textContent=sum;$('extra').textContent=signed(extra);$('combined').textContent=(sum+extra).toFixed(1)
  $('extra').style.color=extra<0?'#c5422a':'#354fd1'
  if(lab)$('mini').textContent='Combined: '+(sum+extra).toFixed(1)+'  /  Interaction: '+signed(extra)
@@ -146,7 +149,7 @@ if(lab){
  const resize=()=>mini.hidden=!narrow.matches
  narrow.addEventListener('change',resize);resize()
  function readMix(){
- const hash=location.hash.slice(1).split(',').map(Number)
+ const hash=location.hash.slice(1).split(';')[0].split(',').map(Number)
  if(hash.length===19&&hash.every((v,i)=>Number.isInteger(v)&&(i%3===2?abs(v)<=180:i&&i%3===0?abs(v)<=85:v>=0&&v<=100)))return hash
  return preset(0)
  }
@@ -172,7 +175,7 @@ if(lab){
  $('cloud').onclick=()=>{$('cloud').setAttribute('aria-pressed',showCloud=!showCloud);draw()}
  $('edges').onclick=()=>{$('edges').setAttribute('aria-pressed',showEdges=!showEdges);draw()}
  $('copy').onclick=async()=>{
- const url=location.href.split('#')[0]+'#'+state.join(',')
+ const url=location.href.split('#')[0]+'#'+state.join(',')+env.share()
  try{await navigator.clipboard.writeText(url);$('notice').textContent='Mix link copied. Open it to restore these settings.'}
  catch{$('notice').textContent='Copy this link: '+url}
  }

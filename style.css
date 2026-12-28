@@ -39,3 +39,4 @@ output,b,.num{font-variant-numeric:tabular-nums}
 table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}td,th{padding:14px 8px;border-bottom:1px solid var(--line)}.scroll{overflow:auto}td{white-space:nowrap}
 @media(max-width:850px){header{flex-wrap:wrap;gap:14px}nav{order:3;width:100%;gap:10px;font-size:14px}.hero,.split,.grid{grid-template-columns:1fr;gap:26px;padding:36px 0}.hero h1{font-size:clamp(54px,11vw,80px)}.tabs button{font-size:13px;padding:10px 12px}.tag{font-size:10px}.intro,section{padding:35px 0}.dark{padding:25px}.grid{gap:0}.brand{font-size:21px}footer{display:block}footer p{margin:12px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:440px){nav{font-size:12px;gap:6px;flex-wrap:wrap}}#readings .grid h3{font-size:clamp(24px,2vw,31px);letter-spacing:-.03em}#readings .grid{margin:25px 0 40px}
