@@ -46,7 +46,7 @@ function bar(name,value,width,hot){
  return '<div class="row"><span>'+name+'</span><b>'+value+'</b></div><div class="bar"><i class="'+(hot?'hot':'')+'" style="width:'+width+'%"></i></div>'
 }
 if(el('reset')){
- const inputs=[...document.querySelectorAll('input')]
+ const inputs=['v0','v1','v2'].map(el)
  function mix(){
  let [a,b,c]=inputs.map((v,i)=>{el('o'+i).value=v.value;return +v.value})
  const n=2*c*Math.sqrt(a*b),total=a+b+n,scale=Math.max(total,a+b,1)

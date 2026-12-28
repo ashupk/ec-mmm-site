@@ -1,10 +1,36 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EC-MMM · Results · Ashu Prakash</title><meta name="description" content="A personal study of how marketing channels reinforce or offset one another, inspired by quantum decoherence."><link rel="stylesheet" href="style.css"><script defer src="site.js"></script></head>
+<title>EC-MMM · Results · Ashu Prakash</title><meta name="description" content="A personal study of how marketing channels reinforce or offset one another, inspired by quantum decoherence."><link rel="stylesheet" href="style.css"><script defer src="site.js"></script><link rel="stylesheet" href="compare.css"><script defer src="conditions.js"></script><script defer src="compare.js"></script></head>
 <body><header><a class="brand" href="index.html"><svg style="width:44px" viewBox="0 0 48 40" fill="none" stroke-width="3"><path stroke="#4056ba" d="M1 20Q12 -10 24 20T47 20"/><path stroke="#de5934" d="M1 20Q12 50 24 20T47 20"/></svg>EC-MMM</a>
 <nav><a href="index.html">Overview</a><a href="origins.html">Origins</a><a href="lab.html">Channel lab</a><a href="results.html" aria-current="page">Results</a><a href="origins.html#readings">Readings</a></nav><span class="tag">Work in progress</span></header>
-<main><div class="intro"><small>03 / Research results · Synthetic data</small><h1>A good forecast can hide <em>a bad explanation.</em></h1><p class="lead">In my 07C primary experiment, V4-K and FreeDynamic predicted sales almost equally well. Their estimates of channel interactions were much further apart.</p></div>
+<main><div class="intro"><small>03 / Research results · Synthetic data</small><h1>A good forecast can hide <em>a bad explanation.</em></h1><p class="lead">In my 07C primary experiment, V4-K and FreeDynamic predicted sales almost equally well. Their estimates of channel interactions were much further apart.</p><a class="btn" href="#explorer">Compare experiments ↓</a></div>
 <section><div class="grid"><div><small>Primary fits</small><h2>1,080</h2>180 panels × six models</div><div><small>Independent seed averages</small><h2>30</h2>Six conditions per seed</div><div><small>Full mode / running</small><h2>10,800</h2>Planned fits including primary</div></div></section>
+<section id="explorer">
+<small>Interactive results / Saved simulations</small><h2>When does a model <em>work best?</em></h2>
+<p>Choose a study and a simulated sales mechanism. Compare two models across the tested noise and channel correlation settings, then select a cell to inspect the full ranking.</p>
+<div class="filters">
+<label>Experiment<select id="study"><option value="07B">07B · Repaired pilot</option><option value="cross">V2–V4 · Across versions</option><option>V2</option><option>V3</option><option>V4</option><option value="07C">07C · Primary</option></select></label>
+<label>Scenario<select id="scenarioPick"></select></label>
+<label>Panel length<select id="duration"></select></label>
+<label>Measure<select id="measure"></select></label>
+<label>Noise level<select id="noise"></select></label>
+<label>Channel correlation (ρ)<select id="rho"></select></label>
+</div>
+<p id="context"></p>
+<div class="duo">
+<label>Model A<select id="modelA"></select><strong id="scoreA"></strong></label>
+<label>Model B<select id="modelB"></select><strong id="scoreB"></strong></label>
+</div>
+<p id="comparison" role="status"></p>
+<div class="views"><div><h3>Where does each lead?</h3>
+<p>Each tile shows the difference A − B. Select one to change the conditions.</p>
+<div id="heat"></div><p id="key"></p><p id="metricNote"></p>
+<button id="defaults">Reset comparison ↺</button></div>
+<div><h3>All models</h3><p id="setting"></p><div id="ranking"></div></div></div>
+<details><summary>How to interpret these comparisons</summary>
+<p>Noise is the simulation’s outcome noise setting. Rho controls the shared component of media exposures. A value of 0.96 creates highly correlated inputs, which can make individual channel effects harder to recover. For semi-synthetic inputs, correlation comes from the panel.</p>
+<p>Each number is an archived condition mean, including fits that did not converge. The dashboard uses V2–V4 summary tables and the 07B and 07C condition tables. Different studies vary in seed sets, generation and tuning. The across-version view aligns settings, but differences there are descriptive and cannot establish a version advantage. The V3 study includes a rerun of V2-E.</p>
+<p>Only available settings are shown. Switching a filter can change unavailable selections. Bar lengths are relative to the largest displayed error or 100% for fit success. Formal tests below apply only to the original 07C primary comparisons.</p></details></section>
 <section><div class="chart"><small>07C / Dynamic simulations</small><h2>Compare the models</h2><div class="tabs" id="metric"><button aria-pressed="true">Sales error</button><button>Interaction error</button><button>Fit success</button></div>
 <p id="hint"></p><div id="chart" aria-live="polite"></div><figcaption>Mean across 180 panels per model · Scale changes by metric</figcaption>
 <p>V4-B uses one factor to describe the reference relationships. V4-D keeps them static. V4-K uses a full dynamic matrix with regularization. RidgeDynamic and FreeDynamic are alternative benchmarks. IndependentEnv uses independent environmental inputs as a control.</p></div></section>

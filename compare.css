@@ -1,0 +1,25 @@
+#explorer{scroll-margin-top:12px}
+.filters,.duo,.views{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.filters{background:#eeeee7;padding:24px;border-radius:14px;margin-top:28px}
+#explorer label{font-size:14px;font-weight:bold}
+#explorer select{width:100%;display:block;color:var(--ink);background:var(--paper);font:16px Arial;padding:11px;border:1px solid #c8c8bf;border-radius:7px;margin-top:6px}
+#explorer select:disabled{opacity:.8}
+.duo,.views{grid-template-columns:repeat(2,minmax(0,1fr))}
+.duo label{background:#e8ebfa;border-radius:10px;color:#344796;padding:18px}
+.duo label+label{background:#fbe5d9;color:#a5341f}
+.duo strong{display:block;font:normal clamp(24px,4vw,55px) Georgia;margin-top:14px}
+#comparison{font-size:18px;max-width:none}
+.views{gap:5%;margin-bottom:30px}
+.views p,#context{font-size:15px;max-width:none}
+#heat{display:grid;align-items:center;gap:5px;font-size:13px;text-align:center}
+#heat button{border-radius:7px;font:12px/1.7 Arial;padding:14px 0;color:var(--ink);border:1px solid transparent}
+#heat button:hover,#heat button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+#heat button b{font-size:16px}
+.rank{font:14px Arial;margin-bottom:12px}
+.rank span{float:right;font-variant-numeric:tabular-nums}
+.rank>div+div{margin-top:4px;background:#ebeae4;border-radius:5px;overflow:hidden}
+.rank i{display:block;height:9px}
+#explorer summary{cursor:pointer;font-weight:bold}
+@media(max-width:1050px){.views{grid-template-columns:1fr;gap:16px}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.filters,.duo label{padding:10px}.filters,.duo{gap:8px}#explorer select{padding:8px 3px;font-size:14px}#explorer label{font-size:12px}#heat{gap:3px}#heat button{font-size:10px}#heat span{font-size:11px}.duo strong{font-size:22px}}
+@media(max-width:390px){#heat{overflow:auto;padding:4px}#heat button{min-width:55px}}
