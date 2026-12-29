@@ -54,7 +54,26 @@ function environmentLab(redraw,names){
  '<path fill="none" stroke="#c5422a" stroke-width="3.5" d="'+path(a)+'"/><path fill="none" stroke="#354fd1" stroke-width="2.5" stroke-dasharray="6 5" d="'+path(b)+'"/><path stroke="#19223c" d="M'+x(t)+' 10V200"/>'+
  [a,b].map((r,i)=>'<circle cx="'+x(t)+'" cy="'+y(r[t])+'" r="'+(i?4:7)+'" fill="'+(i?'#354fd1':'#c5422a')+'"/>').join('')
  get('changed').textContent=format(a[t]);get('steady').textContent=format(b[t]);get('difference').textContent=format(a[t]-b[t])
- get('explain').textContent=(lo===hi?'This effect stays constant. Check the channel amounts and shared coherence. ':t===0?'Week 0 starts at the globe’s reference mix. ':t<7?'Both paths follow the same environment through week 6. ':t<=12?'The shaded interval applies your four settings. ':'Conditions are back to normal. Earlier changes can still affect this week. ')+(values[5]<0?'The graph sums all 15 signed pair effects.':'The graph isolates one pair. The globe still shows all channels.')
+ const pair=values[5]>=0, label=pair?get('watch').selectedOptions[0].text:'All 15 pairs'
+ const gap=a[t]-b[t],equal=Math.abs(gap)<.005
+ const rateGap=rate(values)-rate(presets[4])
+ const event=['Festival activity','Heavy rainfall','The inflation and slower growth scenario','Faster GDP growth','Typical conditions'][+get('scenario').value]||'Your combination of inputs'
+ const gapText=equal?(gap===0?'same interaction':'gap below 0.005 units'):format(Math.abs(gap))+' units '+(gap<0?'below':'above')+' Normal'
+ get('reading').textContent=label+' · Week '+t+' · '+gapText
+ const magnitude=Math.abs(a[t])
+ const meaning=magnitude<.005?'The net interaction rounds to zero.':(pair?'Together, these channels ':'Across the mix, the 15 pair effects together ')+(a[t]>0?'add ':'subtract ')+format(magnitude)+' units '+(a[t]>0?'on top of':'from')+' the individual contributions.'
+ let why
+ if(t<7)why='Both lines match because the changed conditions start in week 7. Move to week 12 to see the end of the shaded period.'
+ else if(lo===hi)why='There is no interaction to attenuate. Check the channel contributions and shared coherence on the globe.'
+ else if(Math.abs(rateGap)<1e-10)why='These settings give the same attenuation rate as Normal, so the lines overlap.'
+ else if(t>12)why=equal?'The gap has narrowed to less than 0.005 units since typical conditions returned.':'Typical conditions returned in week 13. Each week inherits part of the previous interaction, so the gap closes gradually.'
+ else {
+  why=event+(rateGap>0?' increases attenuation in this simulation, so less of last week’s interaction survives.':' reduces attenuation in this simulation, so more of last week’s interaction survives.')
+  if(!pair)why+=' Positive and negative pair effects can cancel. Select one pair to see its contribution.'
+  else if(!equal)why+=a[t]>0?(gap<0?' The ads still reinforce each other, but less strongly.':' The ads reinforce each other more strongly.'):(gap>0?' The pair offsets less of the individual response, so the line rises toward zero.':' The pair cancels more of the individual response.')
+ }
+ get('explain').textContent=meaning+(equal?' ':' Under normal conditions the interaction would '+(b[t]>=0?'add ':'subtract ')+format(Math.abs(b[t]))+' units. ')+why
+
  }
  function stop(){clearInterval(timer);timer=null;get('play').textContent='▶ Play'}
  function change(){
@@ -65,6 +84,10 @@ function environmentLab(redraw,names){
  get('scenario').onchange=e=>{stop();values=[...presets[+e.target.value],12,values[5]];change()}
  get('watch').onchange=e=>{values[5]=+e.target.value;change()}
  get('week').oninput=e=>{stop();values[4]=+e.target.value;change()}
+ get('festivalExample').onclick=()=>{
+ stop();values=[...presets[0],12,0];change()
+ get('watch').scrollIntoView({block:'start'})
+ }
  get('play').onclick=()=>{
  if(timer)return stop()
  if(week()===24)values[4]=0

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EC-MMM · Channel lab · Ashu Prakash</title><meta name="description" content="A personal study of how marketing channels reinforce or offset one another, inspired by quantum decoherence."><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="katex/katex.min.css"><link rel="stylesheet" href="equations.css"><script defer src="katex/katex.min.js"></script><script defer src="equations.js"></script><script defer src="site.js?v=4"></script><link rel="stylesheet" href="orbit.css"><script defer src="weather.js?v=4"></script><script defer src="orbit.js"></script><link rel="stylesheet" href="symbols.css"><script defer src="symbols.js"></script></head>
+<title>EC-MMM · Channel lab · Ashu Prakash</title><meta name="description" content="A personal study of how marketing channels reinforce or offset one another, inspired by quantum decoherence."><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="katex/katex.min.css"><link rel="stylesheet" href="equations.css"><script defer src="katex/katex.min.js"></script><script defer src="equations.js"></script><script defer src="site.js?v=4"></script><link rel="stylesheet" href="orbit.css"><script defer src="weather.js?v=5"></script><script defer src="orbit.js"></script><link rel="stylesheet" href="symbols.css"><script defer src="symbols.js"></script></head>
 <body><header><a class="brand" href="index.html"><svg style="width:44px" viewBox="0 0 48 40" fill="none" stroke-width="3"><path stroke="#4056ba" d="M1 20Q12 -10 24 20T47 20"/><path stroke="#de5934" d="M1 20Q12 50 24 20T47 20"/></svg>EC-MMM</a>
 <nav><a href="index.html">Overview</a><a href="origins.html">Origins</a><a href="methodology.html">Methodology</a><a href="lab.html" aria-current="page">Channel lab</a><a href="results.html">Results</a><a href="origins.html#readings">Readings</a></nav><span class="tag">Work in progress</span></header>
 <main><div class="tools"><h1>Channel <em>playground</em></h1><button id="goTime">Environment</button><button id="undo">Undo</button><button id="redo">Redo</button><button id="shuffle">Shuffle</button><button id="copy">Share mix</button></div>
@@ -12,18 +12,20 @@
 <p><b id="pairTitle"></b></p><div id="pairs"></div><button id="startOver">Reset mix</button></div></section>
 <section id="timeline"><small>Environment / 24 simulated weeks</small>
 <h2>What happens <em>after the festival?</em></h2>
-<p>Keep the media mix fixed. Change the environment for weeks 7–12, then watch the pair effects evolve after conditions return to normal. The globe above follows the selected week.</p>
+<p>Both lines use the same ads and individual channel contributions. The numbers show how many simulated response units the channels <strong>add or subtract by interacting</strong> in the selected week. They are not total sales or percentages.</p>
+<button id="festivalExample">Try TV × YouTube during a festival →</button>
 <div class="timegrid"><div class="panel"><label for="scenario">Scenario</label>
 <select id="scenario"><option value="0">Festival season</option><option value="1">Heavy rainfall</option><option value="2">Inflation and slower growth</option><option value="3">Faster growth</option><option value="4">No change</option><option value="-1" disabled>Custom</option></select>
 <label class="row" for="cpi">Consumer prices (CPI)<output id="cpiN"></output></label><input id="cpi" type="range" min="-2" max="2" step=".1"><label class="row" for="gdp">GDP growth<output id="gdpN"></output></label><input id="gdp" type="range" min="-2" max="2" step=".1"><label class="row" for="fest">Festival activity<output id="festN"></output></label><input id="fest" type="range" min="-2" max="2" step=".1"><label class="row" for="rain">Rainfall<output id="rainN"></output></label><input id="rain" type="range" min="-2" max="2" step=".1">
 <p>Standard deviations from typical conditions. Zero is typical. These are hypothetical inputs, not percentages.</p></div>
 <div class="plot"><label for="watch">Interference in response units</label><select id="watch"><option value="-1">All channels</option></select>
-<div class="stats"><div>Scenario<b id="changed"></b></div><div>Normal<b id="steady"></b></div><div>Difference<b id="difference"></b></div></div>
+<div class="stats"><div style="color:#b03b26">Scenario<b id="changed"></b></div><div style="color:#354fd1">Normal<b id="steady"></b></div><div style="color:var(--ink)">Difference<b id="difference"></b></div></div>
+<p><strong style="color:#b03b26">Scenario</strong> applies your settings in weeks 7–12. <strong style="color:#354fd1">Normal</strong> keeps all four factors at typical levels throughout. Both allow interactions to fade and recover. <strong>Difference</strong> is Scenario minus Normal, calculated before rounding.</p>
 <svg viewBox="0 0 610 235" id="trace" role="img" aria-label="Weekly signed interference under the scenario and normal conditions"></svg>
 <div class="legend"><span style="color:#b03b26">━━ Scenario</span><span style="color:#354fd1">┄┄ Normal</span></div>
 <label class="row" for="week"><b id="clock"></b> <span>Drag to scrub</span></label><input id="week" type="range" min="0" max="24" step="1">
-<div class="tabs"><button id="play">▶ Play</button><button id="clearTime">Reset time</button><button id="goGlobe">View globe ↑</button><button id="sendTime">Share scenario</button></div><div id="timeNotice" role="status"></div>
-<p id="explain"></p></div></div>
+<div class="tabs"><button id="play">▶ Play</button><button id="clearTime">Reset time</button><button id="goGlobe">View globe ↑</button><button id="sendTime">Share scenario</button></div><div id="timeNotice" role="status"></div><div class="mathbox"><strong id="reading"></strong><p id="explain"></p></div>
+</div></div>
 <details><summary>How the 07C calculation works</summary><p>The environmental inputs change the rate at which channel relationships fade. Each input represents a standardized deviation from typical conditions.</p>
 <div data-math>$$\begin{aligned}\eta_t={}&-0.6+0.7P_t-0.4G_t\\&+0.3F_t+0.2W_t\\[4pt]\lambda_t={}&\ln(1+e^{\eta_t})\end{aligned}$$</div>
 <p data-math>In week $t$, $P_t$ is CPI, $G_t$ is GDP growth, $F_t$ is festival activity and $W_t$ is rainfall. The weighted index $\eta_t$ becomes the positive attenuation rate $\lambda_t$. The natural logarithm is $\ln$ and $e$ is its base.</p>
