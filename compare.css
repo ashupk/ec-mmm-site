@@ -44,3 +44,13 @@
 #picks h3,#recommendations h3{margin:.6em 0;font-size:1.8rem}
 #picks strong{color:#4056ba}
 #picks button{white-space:normal}
+#winnerMap{margin:2rem 0;border-top:1px solid #19223c33;min-width:0}
+#winnerTables{overflow:auto;padding:4px}
+#winnerTables table{width:100%;border-spacing:6px;margin:0 0 1rem;color:#19223c;font:14px/1.4 Arial}
+#winnerTables caption{text-align:left;font-weight:bold;padding:8px 0}
+#winnerTables th,#winnerTables td{padding:0;text-align:center;border:none}
+#winnerTables button{width:100%;min-width:86px;padding:12px 5px;min-height:80px;border:0;border-top:4px solid #999;border-radius:6px;background:#dddcd6;color:#19223c;font:13px/1.6 Arial;white-space:normal;overflow-wrap:anywhere}
+#winnerTables b{display:block;font-size:15px}
+#winnerTables button:is(:hover,:focus-visible,[aria-pressed=true]){outline:2px solid #19223c;outline-offset:1px}
+#winnerTables th:first-child{position:sticky;left:0;background:#efede4}
+@media(max-width:600px){#winnerTables table{border-spacing:4px;font-size:12px}#winnerTables button{min-width:72px;font-size:11px}#winnerTables b{font-size:12px}}

@@ -1,5 +1,5 @@
 // Keep each study's fitted models and seed block together.
-function recommendModels({ranked,k,scenarios,metrics,render}){
+function recommendModels({ranked,k,scenarios,metrics,render,rows,selectCell}){
  const el=id=>document.getElementById(id)
  const strict=el('reliable').checked
  const goals={6:'Predict sales',7:'Recover total interaction',9:'Recover pair coefficients'}
@@ -22,9 +22,12 @@ function recommendModels({ranked,k,scenarios,metrics,render}){
  el('objectiveText').textContent=(descriptions[k]||'Fit success is a diagnostic. Choose a prediction or recovery objective above for a recommendation.')+
  (ranked.some(r=>r[9]==null)?' Pair coefficient errors are unavailable for some models here. Select V4, 07B or 07C to compare them.':'')
  el('conditionText').textContent=[scenarios[scenario],'noise '+noise,rho==null?'panel correlation':'ρ = '+rho.toFixed(2),weeks?weeks+' weeks':'panel length'].join(' · ')
+ el('winnerMap').hidden=k===8
+ el('winnerTables').replaceChildren()
  if(k===8)return
  const score=r=>r[k].toFixed(5)
  const pct=r=>(100*r[8]).toFixed(1)+'%'
+ drawWinners(rows,strict,k,score,selectCell,scenarios[scenario],metrics[k-6])
  for(const id of new Set(ranked.map(r=>r[0]).sort())){
   const group=ranked.filter(r=>r[0]===id)
   const eligible=group.filter(r=>!strict||r[8]===1)
@@ -66,5 +69,59 @@ function recommendModels({ranked,k,scenarios,metrics,render}){
     document.querySelector('#explorer .duo').scrollIntoView({block:'start'})
    }
   }
+ }
+}
+function drawWinners(rows,strict,k,score,selectCell,scenario,metric){
+ const host=document.getElementById('winnerTables')
+ const unique=(data,i)=>[...new Set(data.map(row=>row[i]))].sort((a,b)=>a-b)
+ const models=[...new Set(conditions.map(row=>row[5]))]
+ for(const study of unique(rows,0)){
+  const group=rows.filter(row=>row[0]===study)
+  const table=document.createElement('table')
+  table.createCaption().textContent=[study,scenario,'Lowest '+metric].join(' / ')
+  const header=table.insertRow()
+  const label=(tr,text,scope)=>{
+   const th=document.createElement('th')
+   th.scope=scope
+   th.textContent=text
+   tr.append(th)
+  }
+  label(header,'Corr.','col')
+  const cols=unique(group,2)
+  cols.forEach(n=>label(header,n,'col'))
+  for(const r of unique(group,3)){
+   const tr=table.insertRow()
+   const corr=r==null?'Panel':r.toFixed(2)
+   label(tr,corr,'row')
+   for(const n of cols){
+    const cell=tr.insertCell()
+    const runs=group.filter(row=>row[2]===n&&row[3]===r)
+    if(!runs.length){cell.textContent='No run';continue}
+    const eligible=runs.filter(row=>!strict||row[8]===1).sort((a,b)=>a[k]-b[k])
+    const best=eligible[0]
+    const leaders=eligible.filter(row=>score(row)===score(best)).map(row=>row[5])
+    const btn=document.createElement('button')
+    const name=document.createElement('b')
+    name.textContent=!best?'No eligible fit':leaders.length>1?leaders.length+' tied':best[5]
+    btn.append(name)
+    if(best)btn.append(score(best))
+    if(leaders.length===1){
+     const hue=(218+models.indexOf(best[5])*137.508)%360
+     btn.style.background='hsl('+hue+' 65% 86%)'
+     btn.style.borderTopColor='hsl('+hue+' 54% 43%)'
+    }
+    btn.title=[study,'Noise '+n,'Correlation '+corr,leaders.join(', ')||name.textContent,best?metric+' '+score(best):''].join(' / ')
+    btn.setAttribute('aria-label',btn.title)
+    btn.setAttribute('aria-pressed',String(n)===document.getElementById('noise').value&&String(r)===document.getElementById('rho').value)
+    btn.onclick=()=>{
+     selectCell(n,r)
+     const next=[...host.querySelectorAll('button')].find(b=>b.title===btn.title)
+     next?.focus({preventScroll:true})
+     document.getElementById('conditionText').scrollIntoView({block:'nearest'})
+    }
+    cell.append(btn)
+   }
+  }
+  host.append(table)
  }
 }
