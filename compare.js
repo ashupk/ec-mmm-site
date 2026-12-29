@@ -1,7 +1,7 @@
 (()=>{
 const $=id=>document.getElementById(id)
 const scenarios={dynamic:'Dynamic',additive:'Additive',mixed:'Mixed',rank1:'One factor',rank2:'Two factors',rank3:'Three factors',classical:'Classical',scalar:'Scalar',semi_synthetic:'Semi-synthetic'}
-const descriptions={dynamic:'Pair relationships change over time.',additive:'True pair effects are zero. Check for spurious interference.',mixed:'The generator combines several response mechanisms.',classical:'The generator allows unrestricted classical interactions.',scalar:'One environmental driver controls attenuation.',semi_synthetic:'Panel inputs are combined with simulated outcomes.'}
+const descriptions={dynamic:'Pair relationships change over time.',additive:'True pair effects are zero. Check for spurious interference.',mixed:'Some channel pairs reinforce each other while others offset.',classical:'The generator allows unrestricted classical interactions.',scalar:'One environmental driver controls attenuation.',semi_synthetic:'Panel inputs are combined with simulated outcomes.'}
 const metrics=['Sales RMSE','Interference RMSE','Fit success','Effective RMSE']
 const hints=['Prediction error against noisy sales.','Error in the sum of channel interactions.','Share of fits meeting each model’s success check.','Error in the effective pair coefficients.']
 const uniq=(data,k)=>[...new Set(data.map(r=>r[k]))].sort((a,b)=>a-b)
@@ -34,15 +34,16 @@ function render(reset=false){
  const A=find(a),B=find(b)
  const link=$('howDifferent')
  if(link)link.href='methodology.html?'+new URLSearchParams({a,b})+'#compare'
- const delta=(x,y)=>+(x[k]-y[k]).toFixed(success?6:8)
+ const delta=(x,y)=>explainResult.gap(x,y,k)
  const diff=(v)=>(v>0?'+':'')+(success?(v*100).toFixed(2)+' pp':v.toFixed(5))
  const win=v=>!v?'Tie':(v>0)===success?'A':'B'
  const d=delta(A,B)
+ explainResult.render({A,B,k,pool,scenarios})
  $('scoreA').textContent=fmt(A[k]);$('scoreB').textContent=fmt(B[k])
  equations.metric($('metricMath'),k-6)
  const unit=success?'\\,\\mathrm{pp}':''
  const gap=success?(100*d).toFixed(2):d.toFixed(5)
- equations.render($('comparison'),metrics[k-6]+' · $m_A-m_B\\approx '+gap+unit+'$. '+(!d?'Equal means.':(win(d)==='A'?a:b)+' has the '+(success?'higher success rate.':'lower error.')))
+ equations.render($('comparison'),metrics[k-6]+' · $m_A-m_B\\approx '+gap+unit+'$. '+(!d?'Equal within the displayed precision.':(win(d)==='A'?a:b)+' has the '+(success?'higher success rate.':'lower error.')))
  const cols=uniq(rows,2),levels=uniq(rows,3)
  const heat=$('heat');heat.replaceChildren()
  heat.style.gridTemplateColumns='auto repeat('+cols.length+',minmax(0,1fr))'

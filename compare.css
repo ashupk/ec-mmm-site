@@ -23,3 +23,13 @@
 @media(max-width:1050px){.views{grid-template-columns:1fr;gap:16px}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:550px){.filters,.duo label{padding:10px}.filters,.duo{gap:8px}#explorer select{padding:8px 3px;font-size:14px}#explorer label{font-size:12px}#heat{gap:3px}#heat button{font-size:10px}#heat span{font-size:11px}.duo strong{font-size:22px}}
 @media(max-width:390px){#heat{overflow:auto;padding:4px}#heat button{min-width:55px}}
+#insight{margin:18px 0 28px;padding:clamp(16px,3vw,36px);background:#eeeee7;border-radius:14px}
+#insight h3{margin:10px 0}
+#insight p{max-width:87ch;margin:10px 0}
+#contrasts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:12px;margin:20px 0}
+#contrasts:empty{display:none}
+#contrasts div{padding:16px;background:var(--paper);border-radius:9px;border-top:3px solid var(--blue)}
+#contrasts p,#insight #readingNote{font-size:15px;font-variant-numeric:tabular-nums}
+#insight #readingNote{max-width:none}
+#contrasts b{font-size:15px}
+#insight a{font-size:15px}
