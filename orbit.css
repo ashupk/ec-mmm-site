@@ -63,3 +63,8 @@ button:disabled{opacity:.45;cursor:default}
 #timeline .plot{min-width:0}
 @media(max-width:850px){.timegrid{grid-template-columns:1fr;gap:20px}#timeline .tabs button{padding:10px}#trace{font-size:18px}}
 #timeNotice{overflow-wrap:anywhere;font-size:14px;color:var(--blue)}
+
+.angleCard{background:#efede4;padding:clamp(16px,3vw,36px);border-radius:10px}
+.angleScale{height:8px;background:linear-gradient(90deg,#4056ba,#fff,#c5422a);position:relative;margin:22px 0 10px}
+.angleScale i{position:absolute;top:-6px;width:4px;height:20px;background:#19223c;transform:translateX(-50%)}
+.angleLabels{display:flex;justify-content:space-between;font-size:.82rem}

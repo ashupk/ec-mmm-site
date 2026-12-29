@@ -12,6 +12,29 @@ function preset(k){
  return [k===3?0:38,...points.flat()]
 }
 let state=preset(0),active=0,yaw=0,pitch=0,showCloud=true,showEdges=true,W,H,R,dots=[],gesture,stage=0
+function explainAngle(related){
+ const select=$('partner')
+ if(select.dataset.active!==String(active)){
+  const old=select.value
+  select.replaceChildren(...related.map(([b])=>new Option(b.name,b.i)))
+  if(old!==''&&+old!==active)select.value=old
+  select.dataset.active=active
+  select.onchange=()=>draw()
+  $('anchorName').textContent=names[active]
+ }
+ const [b,value]=related.find(([b])=>b.i===+select.value)
+ const alignment=clamp(dot(dots[active].v,b.v),-1,1)
+ const angle=Math.acos(alignment)/rad
+ const ref=alignment*state[0]/100
+ $('angleMark').style.left=angle/1.8+'%'
+ $('angleRead').textContent=angle.toFixed(1)+'° at the centre'
+ const reason=!state[0]?'Shared coherence is zero, switching off all pair effects.':
+ !b.p||!dots[active].p?'One channel contributes zero, so this pair adds nothing.':
+ abs(alignment)<1e-9?'The arrows are perpendicular, so the pair adds nothing.':
+ alignment>0?'The arrows point less than a right angle apart, so the channels reinforce each other.':
+ 'The angle exceeds a right angle, so the channels partly offset each other.'
+ $('angleEffect').textContent=reason+' Reference coherence is '+ref.toFixed(3)+'. In week '+$('week').value+', this pair contributes '+signed(value)+' response units beyond the sum of its individual effects.'
+}
 const history=[],future=[],snapshot=()=>state.slice(),signed=n=>(n>0.049?'+':'')+(abs(n)<.05?0:n).toFixed(1)
 const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0)
 function vector(l,b){return [sin(l)*cos(b),sin(b),cos(l)*cos(b)]}
@@ -94,6 +117,7 @@ function draw(){
  $('sum').textContent=sum;$('extra').textContent=signed(extra);$('combined').textContent=(sum+extra).toFixed(1)
  $('extra').style.color=extra<0?'#c5422a':'#354fd1'
  if(lab)$('mini').textContent='Combined: '+(sum+extra).toFixed(1)+'  /  Interaction: '+signed(extra)
+ if(lab&&$('partner'))explainAngle(related)
  if(lab)$('pairs').innerHTML=related.map(([b,v])=>'<div class="row"><div>'+b.name+'</div><span style="width:'+min(42,abs(v)*1.4)+'%;background:'+(v<0?'#df5026':'#354fd1')+'"></span><b>'+signed(v)+'</b></div>').join('')
 }
 new ResizeObserver(()=>{

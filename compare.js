@@ -27,6 +27,8 @@ function render(reset=false){
  const rhoName=v=>v==null?'Panel':Number(v).toFixed(2)
  const rho=options('rho',uniq(noisy,3),rhoName,reset?'0.96':null)
  const ranked=noisy.filter(r=>String(r[3])===rho).sort((a,b)=>(success?-1:1)*(a[k]-b[k]))
+ if(reset)$('reliable').checked=false
+ recommendModels({ranked,k,scenarios,metrics,render})
  const names=ranked.map(r=>r[5]).sort()
  const a=options('modelA',names,String,reset?(cross?'V3-C':'V4-B'):null)
  const b=options('modelB',names.filter(m=>m!==a),String,reset?(cross?'V4-K':'RidgeDynamic'):null)
