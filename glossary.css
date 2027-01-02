@@ -9,3 +9,22 @@
 #takeaway{min-height:4em;margin:4px 0 12px}
 #glossary :focus-visible{outline:3px solid #4056ba;outline-offset:3px}
 @media(max-width:760px){.lesson{display:block}.experiment{margin-top:24px}#terms button{font-size:14px;padding:11px 12px}}
+.termShelf{padding:32px 0;line-height:2.2}
+main button.termLink,main button.termLink:hover{
+ display:inline;margin:0;padding:0;min-width:0;min-height:0;width:auto;height:auto;
+ border:0;border-radius:0;color:inherit;background:none;font:inherit;letter-spacing:inherit;
+ text-transform:inherit;white-space:normal;text-decoration:underline dotted #6478c4;
+ text-underline-offset:.22em;cursor:help;vertical-align:baseline
+}
+main button.termLink:is(:hover,:focus-visible,[aria-expanded=true]){color:var(--red);text-decoration-style:solid}
+#termCard{position:fixed;z-index:10000;width:min(390px,calc(100vw - 24px));max-height:calc(100dvh - 20px);overflow:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 14px 55px #19223c35;font:14px/1.4 Arial}
+#termCard h3{font-size:29px;margin:6px 0}
+#termCard p{font:inherit;margin:10px 0}
+#termCard .dismiss{float:right;position:sticky;top:0;font-size:24px;line-height:1;padding:6px 11px;background:var(--ink);color:white}
+#termCard .experiment{padding:10px 12px}
+#termCard svg{width:100%;display:block;font:12px Arial}
+#termCard input{margin:4px 0;height:25px}
+#termCard output{font-weight:bold;color:var(--blue)}
+#termCard a{margin-left:6px}
+#termCard :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:500px){#termCard{padding:14px}#termCard h3{font-size:25px}}

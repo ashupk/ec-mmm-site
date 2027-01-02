@@ -1,5 +1,7 @@
 (()=>{
- const el=id=>document.getElementById(id)
+ function mount(root){
+ const popup=root.id==='termCard'
+ const el=id=>root.querySelector(popup?'[data-part="'+id+'"]':'#'+id)
  const slider=el('adjust'), svg=el('diagram')
  const blue='#4056ba', red='#bf452b', ink='#19223c'
  const entries=[
@@ -68,7 +70,7 @@
   Array.from(el('terms').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
   el('topic').textContent=i<3?'Quantum physics':'Marketing mix modelling'
   el('word').textContent=word
-  el('meaning').textContent=meaning
+  el('meaning').textContent=meaning+(i===1?' In EC-MMM, interference is the extra gain or loss when channels act together.':i===2?' EC-MMM borrows this idea to model how channel interactions can fade.':'')
   el('tryIt').textContent=tip
   el('parameter').textContent=param
   const link=el('further')
@@ -77,7 +79,7 @@
   slider.value=start
   update()
  }
- entries.forEach(([word],i)=>{
+ if(!popup)entries.forEach(([word],i)=>{
   const button=document.createElement('button')
   button.textContent=word
   button.onclick=()=>choose(i)
@@ -86,4 +88,110 @@
  slider.oninput=update
  el('again').onclick=()=>choose(active)
  choose(0)
+ return choose
+ }
+ const full=document.getElementById('glossary')
+ if(full)mount(full)
+
+ const card=document.createElement('div')
+ card.id='termCard'
+ card.hidden=true
+ card.setAttribute('role','dialog')
+ card.setAttribute('aria-labelledby','termName')
+ card.innerHTML=`<button type="button" class="dismiss" aria-label="Close glossary">&times;</button>
+ <small data-part="topic"></small><h3 id="termName" data-part="word"></h3>
+ <p data-part="meaning"></p><div class="experiment">
+ <svg viewBox="0 0 360 190" role="img" data-part="diagram"></svg>
+ <label for="quickRange"><b data-part="parameter"></b><output data-part="level" for="quickRange"></output></label>
+ <input data-part="adjust" id="quickRange" type="range" min="0" max="100">
+ <p data-part="takeaway" aria-live="polite"></p></div>
+ <p data-part="tryIt"></p><button data-part="again">Reset</button> <a data-part="further"></a><span hidden data-part="terms"></span>`
+ document.body.append(card)
+ const select=mount(card),dismiss=card.querySelector('.dismiss')
+ let owner,timer,pinned=false
+ function close(restore=false){
+  clearTimeout(timer)
+  if(!owner)return
+  owner.setAttribute('aria-expanded','false')
+  const previous=owner
+  card.hidden=true
+  owner=null
+  pinned=false
+  if(restore)previous.focus({preventScroll:true})
+ }
+ function open(btn,index,pin){
+  clearTimeout(timer)
+  if(!pin&&pinned)return
+  if(owner!==btn){
+   close()
+   owner=btn
+   btn.setAttribute('aria-expanded','true')
+   select(index)
+   card.hidden=false
+   card.scrollTop=0
+   const r=btn.getBoundingClientRect(),w=card.offsetWidth,h=card.offsetHeight
+   const x=r.right+w+14<innerWidth?r.right+8:r.left>w+14?r.left-w-8:(innerWidth-w)/2
+   const y=r.bottom+h+14<innerHeight?r.bottom+8:r.top>h+14?r.top-h-8:r.top-h/2
+   card.style.left=x+'px'
+   card.style.top=Math.max(8,Math.min(y,innerHeight-h-8))+'px'
+  }
+  if(pin){pinned=true;dismiss.focus({preventScroll:true})}
+ }
+ function delay(){if(!pinned)timer=setTimeout(()=>close(),380)}
+ card.onpointerenter=()=>clearTimeout(timer)
+ card.onpointerleave=delay
+ card.onfocusin=()=>{clearTimeout(timer);pinned=true}
+ dismiss.onclick=()=>close(true)
+ document.addEventListener('keydown',e=>{
+  if(!owner)return
+  if(e.key==='Escape')close(true)
+  else if(e.key==='Tab'&&pinned){
+   if(e.shiftKey&&document.activeElement===dismiss||!e.shiftKey&&document.activeElement===card.querySelector('a')){
+    e.preventDefault();close(true)
+   }
+  }
+ })
+ document.addEventListener('pointerdown',e=>{
+  if(owner&&!card.contains(e.target)&&!owner.contains(e.target))close()
+ },true)
+ window.addEventListener('resize',()=>close())
+ const terms=['superposition','interference','decoherence','adstock','saturation','channel correlation']
+ const pattern=/\b(superposition|interference|decoherence|adstock|saturation|(?:channel[ -])?correlations?)\b/gi
+ function annotate(node){
+  if(!node.parentElement?.closest('main')||node.parentElement.closest('a,button,label,select,summary,svg,script,style,textarea,[data-math],.katex,#glossary,[contenteditable]'))return
+  const value=node.data,matches=[...value.matchAll(pattern)]
+  if(!matches.length)return
+  const fragment=document.createDocumentFragment()
+  let start=0
+  for(const m of matches){
+   const btn=document.createElement('button'),word=m[0].toLowerCase()
+   const index=word.includes('correlation')?5:terms.indexOf(word)
+   btn.type='button'
+   btn.className='termLink'
+   btn.textContent=m[0]
+   btn.setAttribute('aria-haspopup','dialog')
+   btn.setAttribute('aria-expanded','false')
+   btn.setAttribute('aria-controls','termCard')
+   btn.onpointerenter=e=>{if(e.pointerType==='mouse')open(btn,index,false)}
+   btn.onpointerleave=delay
+   btn.onclick=()=>owner===btn&&pinned?close(true):open(btn,index,true)
+   fragment.append(value.slice(start,m.index),btn)
+   start=m.index+m[0].length
+  }
+  fragment.append(value.slice(start))
+  node.replaceWith(fragment)
+ }
+ function scan(root){
+  if(root.nodeType===3)return annotate(root)
+  if(root.nodeType!==1||root.closest('svg,.katex,button,#glossary,[data-math]'))return
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[]
+  while(walker.nextNode())nodes.push(walker.currentNode)
+  nodes.forEach(annotate)
+ }
+ const main=document.querySelector('main')
+ scan(main)
+ new MutationObserver(records=>{
+  if(owner&&!owner.isConnected)close()
+  for(const r of records)for(const n of r.addedNodes)scan(n)
+ }).observe(main,{subtree:true,childList:true})
 })()
