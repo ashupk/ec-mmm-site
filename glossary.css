@@ -1,0 +1,11 @@
+#terms{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.lesson{display:grid;grid-template-columns:4fr 5fr;align-items:center;gap:5%}
+.lesson h3{font-size:clamp(28px,3vw,44px);margin:14px 0}
+.experiment{background:#efede4;border-radius:14px;padding:clamp(12px,2vw,30px);min-width:0}
+#diagram{display:block;width:100%;font:12px Arial;color:#19223c;margin-bottom:16px}
+.experiment label{display:flex;justify-content:space-between;gap:10px}
+#level{font-variant-numeric:tabular-nums;color:#354aa5}
+#adjust{margin:8px 0;height:30px;cursor:pointer}
+#takeaway{min-height:4em;margin:4px 0 12px}
+#glossary :focus-visible{outline:3px solid #4056ba;outline-offset:3px}
+@media(max-width:760px){.lesson{display:block}.experiment{margin-top:24px}#terms button{font-size:14px;padding:11px 12px}}
